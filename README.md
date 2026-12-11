@@ -1,20 +1,15 @@
-# K-rauta Porin interaktiivinen kartta
-## Huomautus!
-Verkkosivulla ei ole käytetty mitään oikeaa Porin K-raudan tai ylipäätänsä Keskoon liittyviä tietoja esim. tuotetietoja, tuotteiden saldomääriä ja muita.
-Tällä hetkellä kaikki tiedot ovat päästä tekaistuja ja kauppiaalta on kysytty lupa tämän projektin julkaisemiseen.
+# K-Rauta Porin ulkomyymälän kartan backend
 
-## Käytetty teknologia
-* Node.js, Express.js
-* Tietokantana MySQL
+Toteutin myymäläkartan taustapalvelun Node.js:llä ja Expressillä. Se tarjoaa React-käyttöliittymälle REST-rajapinnan, jonka kautta käyttöliittymä hakee tuotteiden tiedot ja päivittää varastosaldoja. Tiedot tallennetaan paikalliseen MySQL-tietokantaan.
 
-## Verkkosivun ominaisuuksia
-* Katso tuotteiden paikat ulkomyymälästä
-* Tarkastele kuinka paljon kyseistä tuottetta löytyy tällä hetkellä
-* Muuta tuotteiden varasto määriä huom. järjestelmänvalvojan ominaisuus
+## Mitä rajapinta tekee?
 
-## Mistä idea syntyi
-Jotkut henkilöt suunnittelevat kauppareissua vähän aikaisemmin ennen kauppaan menoa ja yhtenä asiana jota he suunnittelevat on, että mistä tarvittavia tuotteita löytyy. Ainakin siis rautakauppoihin koskien. </br>
-Monille ihmisille varsinkin ulkomyymälään saapuessa tulee sellainen tunne, että missä päin nyt kaikkia tavaroita on ja minne päin täällä nyt täytyisi ajaa. Verkkosivun avulla näkee jo ennen kauppaan tuloa mistä päin tavaraa löytyy.
+- Hakee tietokannasta kartalla näytettävät tuotetiedot ja varastosaldot.
+- Päivittää tuotteen saldon tuotetunnuksen perusteella. Päivityksessä käytetään parametrisoitua SQL-kyselyä.
+- Käsittelee kirjautumiseen liittyviä JWT-tunnisteita ja niiden uusimista.
 
-## Linkki frontendiin
-Tämä on verkkosivun backend repo ja seuraavasta linkistä pääsee frontend repoon: https://github.com/AaroKivimaki/K-rauta-Pori-ulkomyymalan-kartta
+## Projektin tausta
+
+Kartta on henkilökohtainen prototyyppi, jonka idea syntyi työssäni K-Rauta Porin ulkomyymälässä. Käytin kehityksessä itse keksimiäni tuote- ja saldotietoja. Projekti on julkaistu kauppiaan luvalla.
+
+[Kartan käyttöliittymä GitHubissa](https://github.com/AaroKivimaki/K-rauta-Pori-ulkomyymalan-kartta)
